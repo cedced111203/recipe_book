@@ -1,3 +1,4 @@
+
 <?php
 
 $database_url = getenv("DATABASE_URL");
@@ -10,8 +11,8 @@ $db = parse_url($database_url);
 
 $host = $db["host"];
 $port = $db["port"] ?? 3306;
-$username = $db["user"];
-$password = $db["pass"];
+$username = rawurldecode($db["user"]);
+$password = rawurldecode($db["pass"]);
 $database = ltrim($db["path"], "/");
 
 $conn = new mysqli(
