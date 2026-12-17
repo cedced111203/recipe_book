@@ -1,0 +1,711 @@
+
+/* =========================================
+   RECIPE BOOK MANAGEMENT SYSTEM
+   Main CSS Design
+========================================= */
+
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f8f7f2;
+    color: #333;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   2. HEADER AND NAVIGATION
+========================================= */
+
+.header {
+    background-color: #244333;
+    color: white;
+    padding: 20px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 20px;
+}
+
+.logo h1 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo p {
+    font-size: 13px;
+    color: #d5e5d8;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navigation a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover {
+    color: #e5c58b;
+}
+
+
+/* =========================================
+   3. WELCOME SECTION
+========================================= */
+
+.welcome-section {
+    min-height: 350px;
+
+    background:
+        linear-gradient(
+            rgba(25, 55, 38, 0.78),
+            rgba(25, 55, 38, 0.78)
+        ),
+        url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1600")
+        center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+
+    padding: 60px 8%;
+    color: white;
+}
+
+.welcome-content {
+    max-width: 650px;
+
+    animation: fadeIn 1s ease;
+}
+
+.welcome-content h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.welcome-content p {
+    font-size: 17px;
+    color: #eeeeee;
+    margin-bottom: 25px;
+}
+
+.welcome-button {
+    display: inline-block;
+
+    background-color: #d7ad6b;
+    color: #243d32;
+
+    padding: 12px 25px;
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: 0.3s ease;
+}
+
+.welcome-button:hover {
+    background-color: #f0d4a6;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   4. STATISTICS
+========================================= */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    padding: 35px 8%;
+}
+
+.stat-card {
+    background-color: white;
+    padding: 25px;
+
+    border-radius: 12px;
+    text-align: center;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card h3 {
+    font-size: 32px;
+    color: #315d43;
+}
+
+.stat-card p {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   5. GENERAL SECTION SETTINGS
+========================================= */
+
+.form-section,
+.recipes-section {
+    margin: 30px 8%;
+    padding: 35px;
+
+    background-color: white;
+
+    border-radius: 14px;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    color: #244333;
+    font-size: 25px;
+}
+
+.section-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   6. RECIPE FORM
+========================================= */
+
+#recipe-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border: 1px solid #ddd;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    background-color: #fdfdfb;
+
+    outline: none;
+
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #315d43;
+
+    box-shadow: 0 0 0 3px rgba(49, 93, 67, 0.12);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group:nth-child(3),
+.form-group:nth-child(4),
+.form-group:nth-child(5) {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   7. FORM BUTTONS
+========================================= */
+
+.form-buttons {
+    grid-column: 1 / -1;
+
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.form-buttons button {
+    border: none;
+    padding: 12px 25px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+#save-button {
+    background-color: #315d43;
+    color: white;
+}
+
+#save-button:hover {
+    background-color: #244333;
+    transform: translateY(-2px);
+}
+
+#clear-button {
+    background-color: #eeeeea;
+    color: #444;
+}
+
+#clear-button:hover {
+    background-color: #deded7;
+}
+
+
+/* =========================================
+   8. SEARCH AND CATEGORY FILTER
+========================================= */
+
+.search-filter {
+    display: flex;
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.search-filter input,
+.search-filter select {
+    padding: 12px 15px;
+
+    border: 1px solid #ddd;
+    border-radius: 8px;
+
+    background-color: #fdfdfb;
+
+    font-size: 14px;
+    outline: none;
+}
+
+.search-filter input {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-filter select {
+    min-width: 180px;
+}
+
+.search-filter input:focus,
+.search-filter select:focus {
+    border-color: #315d43;
+}
+
+
+/* =========================================
+   9. RECIPE CARDS
+========================================= */
+
+.recipe-list {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 240px), 1fr)
+    );
+
+    gap: 25px;
+}
+
+.recipe-card {
+    background-color: #fff;
+
+    border: 1px solid #eeeeea;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+
+    animation: fadeIn 0.5s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 190px;
+
+    object-fit: cover;
+    display: block;
+}
+
+.recipe-card-content {
+    padding: 18px;
+}
+
+.recipe-card-content h3 {
+    color: #244333;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.recipe-card-content p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 10px;
+
+    overflow-wrap: anywhere;
+}
+
+.recipe-category {
+    display: inline-block;
+
+    background-color: #e7f0e8;
+    color: #315d43;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   10. EDIT AND DELETE BUTTONS
+========================================= */
+
+.recipe-actions {
+    display: flex;
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.recipe-actions button {
+    flex: 1;
+
+    border: none;
+    padding: 9px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+    font-size: 13px;
+
+    transition: 0.3s ease;
+}
+
+.edit-button {
+    background-color: #e4b96d;
+    color: #333;
+}
+
+.edit-button:hover {
+    background-color: #d7a44c;
+}
+
+.delete-button {
+    background-color: #f5dddd;
+    color: #b52c2c;
+}
+
+.delete-button:hover {
+    background-color: #eebebe;
+}
+
+
+/* =========================================
+   11. EMPTY STATE
+========================================= */
+
+.empty-state {
+    text-align: center;
+
+    padding: 45px 20px;
+
+    background-color: #faf9f5;
+
+    border-radius: 10px;
+
+    border: 1px dashed #d4d4c8;
+}
+
+.empty-state h3 {
+    color: #315d43;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #888;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   12. FOOTER
+========================================= */
+
+.footer {
+    background-color: #244333;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 35px 20px;
+
+    margin-top: 50px;
+}
+
+.footer h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    font-size: 13px;
+    color: #d5e5d8;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   13. ANIMATIONS
+========================================= */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   14. RESPONSIVE DESIGN - TABLETS
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .header {
+        padding: 20px 5%;
+    }
+
+    .welcome-section {
+        padding: 50px 5%;
+    }
+
+    .welcome-content h2 {
+        font-size: 32px;
+    }
+
+    .statistics {
+        padding: 30px 5%;
+    }
+
+    .form-section,
+    .recipes-section {
+        margin: 25px 5%;
+    }
+
+}
+
+
+/* =========================================
+   15. RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 20px;
+    }
+
+    .logo h1 {
+        font-size: 24px;
+    }
+
+    .navigation {
+        width: 100%;
+
+        justify-content: space-between;
+
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .navigation a {
+        font-size: 13px;
+    }
+
+    .welcome-section {
+        min-height: 300px;
+        padding: 40px 20px;
+    }
+
+    .welcome-content h2 {
+        font-size: 27px;
+    }
+
+    .welcome-content p {
+        font-size: 14px;
+    }
+
+    .statistics {
+        padding: 20px;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px 10px;
+    }
+
+    .stat-card h3 {
+        font-size: 26px;
+    }
+
+    .form-section,
+    .recipes-section {
+        margin: 20px 12px;
+        padding: 22px 16px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    #recipe-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group:nth-child(3),
+    .form-group:nth-child(4),
+    .form-group:nth-child(5) {
+        grid-column: auto;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons button {
+        width: 100%;
+    }
+
+    .search-filter {
+        flex-direction: column;
+    }
+
+    .search-filter select {
+        width: 100%;
+    }
+
+    .recipe-list {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        padding: 30px 15px;
+    }
+
+}
+
+
+/* =========================================
+   16. SMALL MOBILE SCREENS
+========================================= */
+
+@media screen and (max-width: 350px) {
+
+    .navigation {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-content h2 {
+        font-size: 23px;
+    }
+
+}

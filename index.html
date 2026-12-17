@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Recipe Book</title>
+
+    <!-- CSS Connection -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+
+        <div class="logo">
+            <h1>🍳 My Recipe Book</h1>
+            <p>Discover, Cook and Enjoy!</p>
+        </div>
+
+        <nav class="navigation">
+            <a href="#home">Home</a>
+            <a href="#add-recipe">Add Recipe</a>
+            <a href="#recipes">My Recipes</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main id="home">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+                <h2>Welcome to Your Recipe Collection!</h2>
+
+                <p>
+                    Organize your favorite meals,
+                    discover new recipes, and keep
+                    your cooking ideas in one place.
+                </p>
+
+                <a href="#add-recipe" class="welcome-button">
+                    Add Your First Recipe
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATISTICS ================= -->
+        <section class="statistics">
+
+            <div class="stat-card">
+                <h3 id="total-recipes">0</h3>
+                <p>Total Recipes</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="total-categories">0</h3>
+                <p>Categories</p>
+            </div>
+
+        </section>
+
+
+        <!-- ================= ADD RECIPE FORM ================= -->
+        <section class="form-section" id="add-recipe">
+
+            <div class="section-heading">
+                <h2>Add a New Recipe</h2>
+                <p>Fill in the information below.</p>
+            </div>
+
+            <form id="recipe-form">
+
+                <!-- Recipe ID for editing -->
+                <input type="hidden" id="recipe-id">
+
+                <!-- Recipe Name -->
+                <div class="form-group">
+
+                    <label for="recipe-name">
+                        Recipe Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="recipe-name"
+                        name="recipe_name"
+                        placeholder="Example: Chicken Adobo"
+                        maxlength="150"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Category -->
+                <div class="form-group">
+
+                    <label for="category">
+                        Recipe Category
+                    </label>
+
+                    <select id="category" name="category" required>
+
+                        <option value="">Select Category</option>
+
+                        <option value="Breakfast">Breakfast</option>
+
+                        <option value="Lunch">Lunch</option>
+
+                        <option value="Dinner">Dinner</option>
+
+                        <option value="Dessert">Dessert</option>
+
+                        <option value="Snacks">Snacks</option>
+
+                        <option value="Drinks">Drinks</option>
+
+                        <option value="Others">Others</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Ingredients -->
+                <div class="form-group">
+
+                    <label for="ingredients">
+                        Ingredients
+                    </label>
+
+                    <textarea
+                        id="ingredients"
+                        name="ingredients"
+                        placeholder="Enter your ingredients..."
+                        rows="5"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Photo URL -->
+                <div class="form-group">
+
+                    <label for="photo-url">
+                        Recipe Photo URL
+                    </label>
+
+                    <input
+                        type="url"
+                        id="photo-url"
+                        name="photo_url"
+                        placeholder="https://example.com/food.jpg"
+                    >
+
+                </div>
+
+
+                <!-- Instructions -->
+                <div class="form-group">
+
+                    <label for="instructions">
+                        Cooking Instructions
+                    </label>
+
+                    <textarea
+                        id="instructions"
+                        name="instructions"
+                        placeholder="Write the cooking instructions..."
+                        rows="5"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Form Buttons -->
+                <div class="form-buttons">
+
+                    <button type="submit" id="save-button">
+                        Save Recipe
+                    </button>
+
+                    <button
+                        type="reset"
+                        id="clear-button"
+                    >
+                        Clear Form
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= RECIPE COLLECTION ================= -->
+        <section class="recipes-section" id="recipes">
+
+            <div class="section-heading">
+
+                <h2>My Recipe Collection</h2>
+
+                <p>Explore all your saved recipes.</p>
+
+            </div>
+
+
+            <!-- Search and Filter -->
+            <div class="search-filter">
+
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search recipes by name..."
+                    aria-label="Search recipes"
+                >
+
+                <select
+                    id="filter-category"
+                    aria-label="Filter recipes by category"
+                >
+
+                    <option value="">All Categories</option>
+
+                    <option value="Breakfast">Breakfast</option>
+
+                    <option value="Lunch">Lunch</option>
+
+                    <option value="Dinner">Dinner</option>
+
+                    <option value="Dessert">Dessert</option>
+
+                    <option value="Snacks">Snacks</option>
+
+                    <option value="Drinks">Drinks</option>
+
+                    <option value="Others">Others</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Recipe Cards Display -->
+            <div id="recipe-list" class="recipe-list">
+
+                <!-- JavaScript will display recipes here -->
+
+            </div>
+
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state">
+
+                <h3>🍽️ No Recipes Yet!</h3>
+
+                <p>
+                    Start building your collection
+                    by adding your first recipe.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+
+        <h3>🍳 My Recipe Book</h3>
+
+        <p>
+            Keep your favorite recipes organized
+            in one delicious collection.
+        </p>
+
+        <p>
+            &copy; 2026 My Recipe Book.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript Connection -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
